@@ -13,7 +13,7 @@ mcp = FastMCP('Kairos Binance Market Data')
 def get_kairos_binance_service_info() -> dict:
     """Local release identity and capabilities; no upstream API request."""
     return {'service':'MCP_Binance','version':'5.6.0',
-            'release_suite':'2026.11.03.5','read_only':True,'webhook_indicator_cache_writes':True,'data_scope':'Binance Spot plus TradingView TOTAL2 webhook snapshots (1D/1W); no exchange account writes'}
+            'release_suite':'2026.12.13.1','read_only':True,'webhook_indicator_cache_writes':True,'data_scope':'Binance Spot plus TradingView TOTAL2 webhook snapshots (1D/1W); no exchange account writes'}
 
 @mcp.tool()
 @audited_tool
