@@ -12,7 +12,7 @@ mcp = FastMCP('Kairos Binance Market Data')
 @mcp.tool()
 def get_kairos_binance_service_info() -> dict:
     """Local release identity and capabilities; no upstream API request."""
-    return {'service':'MCP_Binance','version':'5.5.0',
+    return {'service':'MCP_Binance','version':'5.6.0',
             'release_suite':'2026.11.03.5','read_only':True,'webhook_indicator_cache_writes':True,'data_scope':'Binance Spot plus TradingView TOTAL2 webhook snapshots (1D/1W); no exchange account writes'}
 
 @mcp.tool()
@@ -36,7 +36,7 @@ def get_kairos_spot_prices(symbols: list[str] | None = None) -> dict:
 @mcp.tool()
 @audited_tool
 def get_kairos_ohlcv(symbol: str = 'BTCUSDT', interval: str = '4h', limit: int = 200) -> dict:
-    """Get closed-only UTC Spot OHLCV candles (15m, 1h, 4h, 1d), max 999. Returns DATA_ERROR on gaps/short history."""
+    """History only: also accepts ETH/SOL/LINK/HBAR/SUI/ONDO/PUMP/PEPE + BTC (e.g. ETHBTC), and BTCUSDC where listed. Get closed-only UTC Spot OHLCV candles (15m, 1h, 4h, 1d), max 999. Returns DATA_ERROR on gaps/short history."""
     return ohlcv(symbol, interval, limit)
 
 @mcp.tool()

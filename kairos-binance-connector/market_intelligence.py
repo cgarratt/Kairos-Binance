@@ -89,8 +89,12 @@ def spot_prices(symbols=None):
     finally:_SPOT_LOCK.release()
 
 
-def _klines(symbol, interval, limit, now=None, *, allow_short=False):
-    if symbol not in SYMBOLS: raise DataError('Unsupported symbol')
+# History only. Listing and continuous coverage must be confirmed by the venue.
+BTC_HISTORY = frozenset(t + 'BTC' for t in
+                        ('ETH','SOL','LINK','HBAR','SUI','ONDO','PUMP','PEPE'))
+
+def _klines(symbol, interval, limit, now=None, *, allow_short=False, relative=False):
+    if symbol not in SYMBOLS and not (relative and (symbol in BTC_HISTORY or symbol == 'BTCUSDC')): raise DataError('Unsupported symbol')
     if interval not in INTERVALS: raise DataError('Unsupported interval')
     if not isinstance(limit,int) or not 1 <= limit <= 999: raise DataError('Invalid candle limit (1..999)')
     now_ms=int((now or dt.datetime.now(dt.timezone.utc)).timestamp()*1000)
@@ -121,7 +125,12 @@ def _klines(symbol, interval, limit, now=None, *, allow_short=False):
 
 def ohlcv(symbol='BTCUSDT', interval='4h', limit=200):
     try:
-        candles=_klines(symbol,interval,limit)
+        candles=_klines(symbol,interval,limit,relative=True)
+        if symbol not in SYMBOLS:
+            period = INTERVALS[interval]
+            now_ms = int(dt.datetime.now(dt.timezone.utc).timestamp()*1000)
+            if candles[-1]['close_exclusive_ms'] != now_ms // period * period:
+                raise DataError('Stale relative history')
         return {'status':'OK','source':'Binance Spot','symbol':symbol,'interval':interval,
                 'closed_only':True,'count':len(candles),'records':candles}
     except (DataError, ValueError, TypeError, KeyError) as e:
