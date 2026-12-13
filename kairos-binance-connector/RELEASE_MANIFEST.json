@@ -1,11 +1,11 @@
 {
   "component": "MCP_Binance",
-  "version": "5.5.0",
-  "release_suite": "2026.11.03.5",
+  "version": "5.6.0",
+  "release_suite": "2026.12.13.1",
   "compatible_versions": {
     "KairosWeb": "4.1.0",
     "KairosGPT": "1.3.18",
-    "MCP_Binance": "5.5.0",
+    "MCP_Binance": "5.6.0",
     "MCP_KuCoin": "1.1.0",
     "MCP_Hyperliquid": "1.0.1",
     "MASTER_schema": "5.0.0"
@@ -14,5 +14,10 @@
   "remote_deployment_verified": false,
   "upstream_live_verified": false,
   "webhook_indicator_cache_writes": true,
-  "total2_live_verified": false
+  "total2_live_verified": false,
+  "changes": [
+    "Spot BTC quote history where listed; no valuation or execution changes",
+    "BTCUSDC history and TOTAL2 runtime packaging"
+  ],
+  "local_tests_passed": 71
 }
